@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pilates Flow Generator</title>
+
+<style>
+
+body{
+background:#F8F6F2;
+font-family:Arial,sans-serif;
+margin:0;
+text-align:center;
+color:#333;
+}
+
+header{
+background:#DDE8D5;
+padding:40px;
+}
+
+.container{
+width:80%;
+margin:auto;
+padding:30px;
+}
+
+.box{
+background:white;
+padding:30px;
+border-radius:15px;
+margin-top:20px;
+}
+
+select{
+padding:10px;
+margin:10px;
+font-size:16px;
+}
+
+button{
+padding:12px 20px;
+font-size:16px;
+background:#56705C;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#445747;
+}
+
+#result{
+margin-top:30px;
+font-size:20px;
+font-weight:bold;
+}
+
+a{
+text-decoration:none;
+color:white;
+}
+
+.homebutton{
+margin-top:30px;
+display:inline-block;
+background:#56705C;
+padding:12px 20px;
+border-radius:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Pilates Flow Generator</h1>
+
+<h3>Create a workout based on your wellness goals.</h3>
+
+</header>
+
+<div class="container">
+
+<div class="box">
+
+<h2>Choose Your Experience Level</h2>
+
+<select id="level">
+
+<option>Beginner</option>
+
+<option>Intermediate</option>
+
+<option>Advanced</option>
+
+</select>
+
+<h2>Choose Your Goal</h2>
+
+<select id="goal">
+
+<option>Strength</option>
+
+<option>Flexibility</option>
+
+<option>Relaxation</option>
+
+<option>Full Body</option>
+
+</select>
+
+<br><br>
+
+<button onclick="generateWorkout()">
+
+Generate My Pilates Flow
+
+</button>
+
+<div id="result">
+
+</div>
+
+</div>
+
+<div class="homebutton">
+
+<a href="index.html">
+
+Return Home
+
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+function generateWorkout(){
+
+let level=document.getElementById("level").value;
+
+let goal=document.getElementById("goal").value;
+
+let workout="";
+
+if(level=="Beginner" && goal=="Strength"){
+
+workout="🌿 Beginner Strength Flow:<br><br>Bridge x10<br>Hundred x20<br>Bird Dog x10<br>Plank Hold 20 seconds";
+
+}
+
+else if(level=="Beginner" && goal=="Flexibility"){
+
+workout="🌿 Beginner Flexibility Flow:<br><br>Cat Cow<br>Roll Down<br>Spinal Twist<br>Child's Pose";
+
+}
+
+else if(level=="Beginner" && goal=="Relaxation"){
+
+workout="🌿 Beginner Relaxation Flow:<br><br>Deep Breathing<br>Bridge<br>Child's Pose<br>Gentle Stretch";
+
+}
+
+else if(level=="Beginner" && goal=="Full Body"){
+
+workout="🌿 Beginner Full Body Flow:<br><br>Hundred<br>Bridge<br>Single Leg Stretch<br>Roll Up";
+
+}
+
+else if(level=="Intermediate" && goal=="Strength"){
+
+workout="🌿 Intermediate Strength Flow:<br><br>Plank<br>Teaser Prep<br>Swimming<br>Side Kicks";
+
+}
+
+else if(level=="Intermediate" && goal=="Flexibility"){
+
+workout="🌿 Intermediate Flexibility Flow:<br><br>Swan<br>Mermaid Stretch<br>Roll Over<br>Spine Stretch";
+
+}
+
+else if(level=="Intermediate" && goal=="Relaxation"){
+
+workout="🌿 Intermediate Relaxation Flow:<br><br>Breath Work<br>Child's Pose<br>Hip Stretch<br>Roll Down";
+
+}
+
+else if(level=="Intermediate" && goal=="Full Body"){
+
+workout="🌿 Intermediate Full Body Flow:<br><br>Hundred<br>Roll Up<br>Swimming<br>Bridge";
+
+}
+
+else if(level=="Advanced" && goal=="Strength"){
+
+workout="🌿 Advanced Strength Flow:<br><br>Teaser<br>Side Plank<br>Leg Pull<br>Double Leg Stretch";
+
+}
+
+else if(level=="Advanced" && goal=="Flexibility"){
+
+workout="🌿 Advanced Flexibility Flow:<br><br>Jackknife<br>Swan Dive<br>Seal<br>Mermaid";
+
+}
+
+else if(level=="Advanced" && goal=="Relaxation"){
+
+workout="🌿 Advanced Relaxation Flow:<br><br>Controlled Breathing<br>Spine Stretch<br>Child's Pose<br>Mermaid Stretch";
+
+}
+
+else{
+
+workout="🌿 Advanced Full Body Flow:<br><br>Hundred<br>Teaser<br>Swimming<br>Side Plank";
+
+}
+
+document.getElementById("result").innerHTML=workout;
+
+}
+
+</script>
+
+</body>
+
+</html>
